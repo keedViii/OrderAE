@@ -4,8 +4,6 @@ An After Effects script that cleans up the Project panel: every item gets sorted
 
 Safe to re-run — new imports fall into the folders that already exist. Everything happens inside a single undo group, so one `Ctrl/Cmd + Z` puts it all back.
 
-![Order AE sorting a project](docs/demo.gif)
-
 ## What it does
 
 **Before**
