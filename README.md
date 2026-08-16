@@ -10,14 +10,17 @@ Safe to re-run — new imports fall into the folders that already exist. Everyth
 
 ```
 Project
-├── graph
-├── graph 2
-├── graph 4
-├── clip_01.mp4 Comp 1
-├── clip_01.mp4 Comp 2
+├── Lower Third
+├── Lower Third 2
+├── Lower Third 4
+├── A001_C003.mov Comp 1
+├── A001_C003.mov Comp 2
+├── IMG_4521.MOV
+├── IMG_4521.MOV
+├── IMG_4521.MOV
 ├── Main Comp
 ├── logo.png
-├── voiceover.wav
+├── VO_take3.wav
 └── b-roll.mov
 ```
 
@@ -26,19 +29,23 @@ Project
 ```
 Project
 ├── Comps
-│   ├── graph
-│   │   ├── graph
-│   │   ├── graph 2
-│   │   └── graph 4
-│   ├── clip_01.mp4 Comp
-│   │   ├── clip_01.mp4 Comp 1
-│   │   └── clip_01.mp4 Comp 2
+│   ├── Lower Third
+│   │   ├── Lower Third
+│   │   ├── Lower Third 2
+│   │   └── Lower Third 4
+│   ├── A001_C003.mov Comp
+│   │   ├── A001_C003.mov Comp 1
+│   │   └── A001_C003.mov Comp 2
 │   └── Main Comp
 ├── Images
 │   └── logo.png
 ├── Audio
-│   └── voiceover.wav
+│   └── VO_take3.wav
 └── Video
+    ├── IMG_4521.MOV
+    │   ├── IMG_4521.MOV
+    │   ├── IMG_4521.MOV
+    │   └── IMG_4521.MOV
     └── b-roll.mov
 ```
 
@@ -48,22 +55,22 @@ Grouping is by **base name only** — the numbers just have to be there.
 
 | Case | Result |
 | --- | --- |
-| `graph 2`, `graph 4`, `graph 9` | One `graph` folder. Gaps don't matter, and the set doesn't have to start at 1 |
-| `render.mp4 Comp 1` on its own | Left alone. A set of one isn't a set — it gets a folder the run after a `Comp 2` appears |
-| `graph` (no number) | Read as the 1 and filed with its set |
-| `BG_02`, `Scene-3`, `Shot04` | All the common separators work |
-| `0704 (1)`, `images [3]` | Bracketed indices count too |
-| `0628` | Skipped — a pure number has no base to name a folder after |
+| `Lower Third 2`, `Lower Third 4`, `Lower Third 9` | One `Lower Third` folder. Gaps don't matter, and the set doesn't have to start at 1 |
+| `Lower Third` (no number) | Read as the 1 and filed with its set |
+| `Title_02`, `Scene-3`, `Shot04` | All the common separators work |
+| `A001_C003.mov Comp 1` on its own | Left alone. A set of one isn't a set — it gets a folder the run after a `Comp 2` appears |
+| `render (1)`, `export [3]` | Bracketed indices count too |
+| `20250614` | Skipped — a pure number has no base to name a folder after |
 | `0628.mp4` | Extensions are stripped before the number is read, so the `4` in `.mp4` is never mistaken for an index |
-| Sixteen identical `clip.mp4` entries | One folder under the full name. Linking comps back from Premiere leaves piles of these |
-| `IMG_5572.MOV` × 11 next to `IMG_4351.MOV` | Identical names win over a shared base, so the eleven copies get an `IMG_5572` folder rather than landing in a generic `IMG` bucket |
+| Eleven identical `IMG_4521.MOV` entries | One folder under the full name. Replacing clips with AE comps from Premiere leaves piles of these |
+| `IMG_4521.MOV` × 11 beside a lone `IMG_4530.MOV` | Identical names win over a shared base, so the eleven copies get an `IMG_4521` folder rather than everything landing in a generic `IMG` bucket |
 
-Matching is case-insensitive and trims whitespace, but it's a **whole-name** match. `graph` joins `graph 2`; `graph old` doesn't, since that's a different comp rather than a member of the set.
+Matching is case-insensitive and trims whitespace, but it's a **whole-name** match. `Lower Third` joins `Lower Third 2`; `Lower Third old` doesn't, since that's a different comp rather than a member of the set.
 
 ## Re-running
 
 - New items at the project root drop into their existing category folder.
-- A new `graph 5` joins the existing `Comps/graph` folder instead of starting a second one.
+- A new `Lower Third 5` joins the existing `Comps/Lower Third` folder instead of starting a second one.
 - A lone item that finally gets a sibling is grouped on the next run.
 - Anything already inside a group subfolder is left exactly where it is.
 - Your own folders — and AE's auto-created "Linked Comp" folders — are never touched, unless you tick **Also pull items out of other folders**.
